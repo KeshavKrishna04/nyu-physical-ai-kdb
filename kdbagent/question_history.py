@@ -21,7 +21,7 @@ def append(root: Path, record: dict) -> None:
                          (record["asked_at"], json.dumps(record, ensure_ascii=False)))
 
 
-def show(root: Path) -> None:
+def show(root: Path, *, paper: str | None = None) -> None:
     path = root.parent / "history.sqlite3"
     if not path.is_file():
         print("No questions yet.")
@@ -33,6 +33,11 @@ def show(root: Path) -> None:
         return
     for asked_at, raw in records:
         entry = json.loads(raw)
+        if paper and not any(
+            ref["paper"].removesuffix(".pdf") == paper.removesuffix(".pdf")
+            for claim in entry["claims"] for ref in claim["citations"]
+        ):
+            continue
         commit = entry["kdb_commit"] or "unavailable"
         print(f"\n{asked_at} | lake snapshot {entry['lake_snapshot']} | kDB commit {commit}")
         print("Question:", entry["question"])

@@ -51,7 +51,8 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--save", action="store_true", help="file the answer back into the lake as an Analysis row")
     e = sub.add_parser("export", help="write the lake into a folder to submit, such as your shared Drive folder")
     e.add_argument("out", type=Path)
-    sub.add_parser("history", help="list earlier questions, answers and citations")
+    history = sub.add_parser("history", help="list earlier questions, answers and citations")
+    history.add_argument("--paper", metavar="ARXIV_ID", help="show answers citing this paper")
     viewer = sub.add_parser("serve", help="open local browser pages for database rows and highlighted sources")
     viewer.add_argument("--show", action="store_true", help="open the latest cited answer in the local viewer")
     args = p.parse_args(argv)
@@ -67,6 +68,12 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "export":
             print(f"exported to {export(KL.lake_config(toml), root, args.out)}")
         elif args.cmd == "ingest":
+            if args.pdf.name == "2510.13626.pdf":
+                from . import libero_plus
+
+                if args.pages or args.origin:
+                    raise ValueError("Use the complete pinned LIBERO-Plus v3 PDF.")
+                return libero_plus.run(toml, root, args.pdf)
             if args.records:
                 from . import paper_ingest
 
@@ -84,7 +91,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("--defer-rejected-dataset-pages requires --records.")
             return _ingest(toml, root, args)
         elif args.cmd == "history":
-            question_history.show(root)
+            question_history.show(root, paper=args.paper)
         elif args.cmd == "serve":
             from .citation_viewer import serve
 
@@ -95,6 +102,7 @@ def main(argv: list[str] | None = None) -> int:
             page = question.run(toml, root, cfg, args.question, save=args.save, model_row=args.model_row,
                                 training_row=args.training_row)
             if args.show:
+                question.show_highlights(page)
                 webbrowser.open(page.resolve().as_uri())
     except NotImplementedError as e:
         print(f"kdb {name}: not written yet: {e}", file=sys.stderr)

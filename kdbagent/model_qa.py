@@ -97,7 +97,9 @@ def make_agent(model, settings=None):
             "Otherwise search the lake before answering. Use search_models for architecture and model descriptions, "
             "search_datasets for dataset descriptions and collection methods, and search_training for "
             "which datasets a model used, the training role, and the scope supported by the training evidence. "
-            "Use search_results for measured benchmark values, with the model or benchmark name and the suite if given. "
+            "Use search_results for measured values. Give the benchmark, suite, and perturbation when specified. "
+            "Use search_contested for conflicting measurements and cite both reported values. "
+            "Use search_analyses for prior saved questions with applicable evidence. "
             "For table measurements cite the exact cell and the evidence identifying its method and suite. "
             "Cite trial or embodiment evidence when stating those conditions. Include the model variant and "
             "reported units. Treat results with different settings as separate measurements. "
@@ -131,8 +133,22 @@ def make_agent(model, settings=None):
         return training_for(ctx.deps, name)
 
     @agent.tool(sequential=True)
-    def search_results(ctx: RunContext[QAContext], name: str, suite: str = "") -> list[dict]:
-        """Find measured results by model or benchmark name. Give the suite when the question specifies one."""
+    def search_contested(ctx: RunContext[QAContext], name: str) -> list[dict]:
+        """Find disputed claims by a specific model, topic, or Contested row IRI."""
+        rows = read_rows(ctx.deps, "SELECT iri, claim, disputed_by, evidence FROM contested ORDER BY iri")
+        return search_named(ctx.deps, name, "contested", rows,
+                            lambda row: [row["iri"], row["claim"], *row["disputed_by"]])
+
+    @agent.tool(sequential=True)
+    def search_analyses(ctx: RunContext[QAContext], name: str) -> list[dict]:
+        """Find saved analyses by question title, topic, or Analysis row IRI."""
+        rows = read_rows(ctx.deps, "SELECT iri, title, answer, drew_on, evidence FROM analyses ORDER BY iri")
+        return search_named(ctx.deps, name, "analyses", rows, lambda row: [row["iri"], *entity_names(row)])
+
+    @agent.tool(sequential=True)
+    def search_results(ctx: RunContext[QAContext], name: str, suite: str = "",
+                       benchmark: str = "", perturbation: str = "") -> list[dict]:
+        """Find results by model, benchmark, exact result title or IRI, with optional condition filters."""
         deps = ctx.deps
         rows = read_rows(deps, """
             SELECT result.iri, result.title, result.value, result.metric, result.model, result.task,
@@ -148,12 +164,13 @@ def make_agent(model, settings=None):
             return [iri or "", term.get("label", ""), *term.get("aliases", [])]
 
         def result_names(row):
-            return [row.get("title") or "", row.get("model_title") or "", *(row.get("model_aliases") or []),
+            return [row["iri"], row.get("title") or "", row.get("model_title") or "", *(row.get("model_aliases") or []),
                     *term_names(row["benchmark"]), *term_names(row["suite"])]
 
-        if suite.strip():
-            normalized = normalized_name(suite)
-            rows = [row for row in rows if normalized in map(normalized_name, term_names(row["suite"]))]
+        for field, value in (("suite", suite), ("benchmark", benchmark), ("perturbation", perturbation)):
+            if value.strip():
+                wanted = normalized_name(value)
+                rows = [row for row in rows if wanted in map(normalized_name, term_names(row[field]))]
         for row in rows:
             row["conditions"] = {field: terms.get(row[field], {}).get("label", row[field])
                                  for field in ("task", "benchmark", "suite", "embodiment", "perturbation")}

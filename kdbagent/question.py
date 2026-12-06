@@ -2,16 +2,22 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import html
 import json
 import os
 import subprocess
+import sys
+from contextlib import closing
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import url2pathname
 
 from kdb_tools import config, guard
+from kdb_tools.actions.base import _apply_rows
 from kdb_tools.actions.objects import UpsertObjects
 from kdb_tools.tools import KdbTools
 from pydantic_ai import ModelRetry, RunUsage, UsageLimits
@@ -25,6 +31,10 @@ from .model_writer import model_rows
 from .citation_viewer import row_url
 
 ANALYSIS = "https://kdb.aegean.ai/vla/classes/analysis"
+
+
+class _PreviewChecked(Exception):
+    """Roll back a successful validation preview before submitting the logged action."""
 
 
 def kdb_commit(root: Path) -> str | None:
@@ -65,9 +75,39 @@ def save_analysis(ctx, record: dict, source_refs: list[dict]) -> str:
     plan = action.dry_run(ctx, params)
     if plan.snapshot != record["lake_snapshot"]:
         raise ValueError("The lake changed while preparing the answer. Run the question again.")
+    try:
+        with ctx.lake.transaction():
+            _apply_rows(ctx.lake, plan.row_edits)
+            check_rows(ctx, [f"analyses/{iri}"])
+            raise _PreviewChecked
+    except _PreviewChecked:
+        pass
     action.submit(ctx, params, plan)
-    check_rows(ctx, [f"analyses/{iri}"])
     return iri
+
+
+def show_highlights(page: Path) -> None:
+    """Render the cited bounding boxes from the highlighted PDFs beside the answer."""
+    from pypdfium2 import PdfDocument
+
+    record = json.loads(page.with_suffix(".json").read_bytes())
+    for i, claim in enumerate(record["claims"], 1):
+        for j, ref in enumerate(claim["citations"], 1):
+            source = urlsplit(ref["highlight_url"])
+            if source.scheme != "file":
+                raise ValueError("The answer has no local highlighted PDF for rendering.")
+            with PdfDocument(url2pathname(source.path)) as document, closing(document[ref["page"] - 1]) as cited:
+                x0, y0, x1, y1 = ref["bbox"]
+                pad = 25
+                crop = (max(0, x0 - pad), max(0, y0 - pad),
+                        max(0, cited.get_width() - x1 - pad), max(0, cited.get_height() - y1 - pad))
+                with closing(cited.render(scale=2, crop=crop, draw_annots=True)) as image:
+                    target = page.with_name(f"{page.stem}-claim-{i}-evidence-{j}.png")
+                    image.to_pil().save(target)
+            print("Highlighted region:", target)
+            if sys.stdout.isatty() and os.environ.get("TERM_PROGRAM") == "iTerm.app":
+                encoded = base64.b64encode(target.read_bytes()).decode("ascii")
+                print(f"\x1b]1337;File=inline=1;width=auto;height=auto:{encoded}\x07")
 
 
 def write_report(folder: Path, record: dict, stamp: str) -> Path:
@@ -135,7 +175,8 @@ def run(toml: Path, root: Path, cfg: config.Config, question: str, *,
             raise ValueError("Select one scope for the question.")
         scoped = model_row is not None or bool(training_filters)
         if not scoped:
-            print("Question scope: models, datasets, training and results. Limits: 4 model requests and 3 search-tool calls.")
+            print("Question scope: models, datasets, training, results, disputes and saved answers. "
+                  "Limits: 4 model requests and 3 search-tool calls.")
         else:
             kind, name = ("training", ", ".join(training_filters)) if training_filters else ("model", model_row)
             try:
@@ -170,6 +211,7 @@ def run(toml: Path, root: Path, cfg: config.Config, question: str, *,
             capabilities = [PrepareTools(lambda _ctx, _definitions: [])]
 
         usage = RunUsage()
+        conversation = []
         if scoped and not deps.seen:
             answer = Answer(answerable=False, note=f"No stored {kind} row matches the name or alias {name!r}.")
         else:
@@ -177,6 +219,7 @@ def run(toml: Path, root: Path, cfg: config.Config, question: str, *,
             result = agent.run_sync(prompt, deps=deps, timeout=120, usage=usage, capabilities=capabilities,
                                     usage_limits=UsageLimits(request_limit=4, tool_calls_limit=3, output_tokens_limit=8192))
             answer = result.output
+            conversation = json.loads(result.all_messages_json())
         rows = sorted({f"{deps.seen[claim.object]['table']}/{claim.object}" for claim in answer.claims})
         if rows:
             check_rows(ctx, rows)
@@ -194,7 +237,7 @@ def run(toml: Path, root: Path, cfg: config.Config, question: str, *,
 
         record = {"question": question, "answerable": answer.answerable, "claims": claims,
                   "note": answer.note, "model": cfg.model, "lake_snapshot": snapshot, "kdb_commit": commit,
-                  "asked_at": asked.isoformat(), "usage": asdict(usage), "analysis_iri": None,
+                  "asked_at": asked.isoformat(), "usage": asdict(usage), "conversation": conversation, "analysis_iri": None,
                   "semantic_support_review": "pending human review"}
         if model_row is not None:
             record["model_row_filter"] = model_row

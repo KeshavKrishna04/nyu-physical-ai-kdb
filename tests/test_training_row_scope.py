@@ -51,7 +51,7 @@ def test_ask_preloads_exact_training_rows_when_dataset_matches_too_many(tmp_path
             return SimpleNamespace(output=Answer.model_validate({"answerable": True, "claims": [
                 {"object": row["iri"], "text": row["evidence"][0]["quote"], "evidence": [0]}
                 for row in sources
-            ]}))
+            ]}), all_messages_json=lambda: b"[]")
 
     monkeypatch.setattr(question, "make_agent", lambda *args: Agent())
     reports = []
