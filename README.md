@@ -1,3 +1,24 @@
+## Course submission
+# Physical AI kDB — Evidence-Grounded Question Answering for Robotics Papers
+
+**Final Course Project · Artificial Intelligence I
+CS-GY 6613 A  · Fall 2026**  
+**NYU Tandon School of Engineering · MS in Computer Science**  
+**Keshavkrishna Nerur Raghunathan · NetID: `kn2913`**
+
+This project builds a versioned knowledge database of robotics papers and a question-answering agent that retrieves model training details and benchmark results. The agent cites stored evidence and highlighted passages in the source PDFs, and abstains when the database lacks evidence for an answer.
+
+- [Five-minute demo video]- "C:\Users\kesha\Downloads\AI-KDB-DEMO.mp4"-uploaded in brightspace
+- [Submission 1 lake export — snapshot 1284]
+- [Submission 2 lake export — snapshot 1292]
+- [Submission 2 findings] (below drive link for all 3)
+
+https://drive.google.com/drive/folders/1aths6lOZCKoC0esGMhTH5vfj5jLpO3eB?usp=sharing
+
+
+
+
+
 # Starter for your kDB agent
 
 Copy this directory into your own project repository to start your agent. It holds the plumbing
