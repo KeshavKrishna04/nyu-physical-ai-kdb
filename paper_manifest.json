@@ -1,0 +1,317 @@
+{
+  "checked_on": "2026-11-09",
+  "source": "https://aegean.ai/aiml-common/projects/nlp/physical-ai-kdb/inputs",
+  "note": "Download all 31 exact versions. Save without the version suffix. The held-out paper may supply seed terms but must not contribute instance rows before Submission 2.",
+  "papers": [
+    {
+      "number": 1,
+      "name": "CALVIN",
+      "arxiv_id": "2112.03227",
+      "version": "v4",
+      "needed_for_seed": true,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2112.03227v4",
+      "destination": "kdb/papers/2112.03227.pdf"
+    },
+    {
+      "number": 2,
+      "name": "RT-1",
+      "arxiv_id": "2212.06817",
+      "version": "v2",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2212.06817v2",
+      "destination": "kdb/papers/2212.06817.pdf"
+    },
+    {
+      "number": 3,
+      "name": "ACT (ALOHA)",
+      "arxiv_id": "2304.13705",
+      "version": "v1",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2304.13705v1",
+      "destination": "kdb/papers/2304.13705.pdf"
+    },
+    {
+      "number": 4,
+      "name": "BridgeData V2",
+      "arxiv_id": "2308.12952",
+      "version": "v3",
+      "needed_for_seed": true,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2308.12952v3",
+      "destination": "kdb/papers/2308.12952.pdf"
+    },
+    {
+      "number": 5,
+      "name": "Diffusion Policy",
+      "arxiv_id": "2303.04137",
+      "version": "v5",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2303.04137v5",
+      "destination": "kdb/papers/2303.04137.pdf"
+    },
+    {
+      "number": 6,
+      "name": "LIBERO",
+      "arxiv_id": "2306.03310",
+      "version": "v2",
+      "needed_for_seed": true,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2306.03310v2",
+      "destination": "kdb/papers/2306.03310.pdf"
+    },
+    {
+      "number": 7,
+      "name": "Open X-Embodiment",
+      "arxiv_id": "2310.08864",
+      "version": "v9",
+      "needed_for_seed": true,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2310.08864v9",
+      "destination": "kdb/papers/2310.08864.pdf"
+    },
+    {
+      "number": 8,
+      "name": "RT-2",
+      "arxiv_id": "2307.15818",
+      "version": "v1",
+      "needed_for_seed": true,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2307.15818v1",
+      "destination": "kdb/papers/2307.15818.pdf"
+    },
+    {
+      "number": 9,
+      "name": "CogACT",
+      "arxiv_id": "2411.19650",
+      "version": "v1",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2411.19650v1",
+      "destination": "kdb/papers/2411.19650.pdf"
+    },
+    {
+      "number": 10,
+      "name": "DROID",
+      "arxiv_id": "2403.12945",
+      "version": "v2",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2403.12945v2",
+      "destination": "kdb/papers/2403.12945.pdf"
+    },
+    {
+      "number": 11,
+      "name": "Octo",
+      "arxiv_id": "2405.12213",
+      "version": "v2",
+      "needed_for_seed": true,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2405.12213v2",
+      "destination": "kdb/papers/2405.12213.pdf"
+    },
+    {
+      "number": 12,
+      "name": "OpenVLA",
+      "arxiv_id": "2406.09246",
+      "version": "v3",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2406.09246v3",
+      "destination": "kdb/papers/2406.09246.pdf"
+    },
+    {
+      "number": 13,
+      "name": "RDT-1B",
+      "arxiv_id": "2410.07864",
+      "version": "v2",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2410.07864v2",
+      "destination": "kdb/papers/2410.07864.pdf"
+    },
+    {
+      "number": 14,
+      "name": "RoboVLMs",
+      "arxiv_id": "2412.14058",
+      "version": "v4",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2412.14058v4",
+      "destination": "kdb/papers/2412.14058.pdf"
+    },
+    {
+      "number": 15,
+      "name": "SIMPLER",
+      "arxiv_id": "2405.05941",
+      "version": "v1",
+      "needed_for_seed": true,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2405.05941v1",
+      "destination": "kdb/papers/2405.05941.pdf"
+    },
+    {
+      "number": 16,
+      "name": "TinyVLA",
+      "arxiv_id": "2409.12514",
+      "version": "v5",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2409.12514v5",
+      "destination": "kdb/papers/2409.12514.pdf"
+    },
+    {
+      "number": 17,
+      "name": "TraceVLA",
+      "arxiv_id": "2412.10345",
+      "version": "v3",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2412.10345v3",
+      "destination": "kdb/papers/2412.10345.pdf"
+    },
+    {
+      "number": 18,
+      "name": "pi0",
+      "arxiv_id": "2410.24164",
+      "version": "v4",
+      "needed_for_seed": true,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2410.24164v4",
+      "destination": "kdb/papers/2410.24164.pdf"
+    },
+    {
+      "number": 19,
+      "name": "CoT-VLA",
+      "arxiv_id": "2503.22020",
+      "version": "v1",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2503.22020v1",
+      "destination": "kdb/papers/2503.22020.pdf"
+    },
+    {
+      "number": 20,
+      "name": "Dita",
+      "arxiv_id": "2503.19757",
+      "version": "v2",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2503.19757v2",
+      "destination": "kdb/papers/2503.19757.pdf"
+    },
+    {
+      "number": 21,
+      "name": "FAST (pi0-FAST)",
+      "arxiv_id": "2501.09747",
+      "version": "v1",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2501.09747v1",
+      "destination": "kdb/papers/2501.09747.pdf"
+    },
+    {
+      "number": 22,
+      "name": "GR00T N1",
+      "arxiv_id": "2503.14734",
+      "version": "v2",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2503.14734v2",
+      "destination": "kdb/papers/2503.14734.pdf"
+    },
+    {
+      "number": 23,
+      "name": "NORA",
+      "arxiv_id": "2504.19854",
+      "version": "v1",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2504.19854v1",
+      "destination": "kdb/papers/2504.19854.pdf"
+    },
+    {
+      "number": 24,
+      "name": "OpenVLA-OFT",
+      "arxiv_id": "2502.19645",
+      "version": "v2",
+      "needed_for_seed": true,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2502.19645v2",
+      "destination": "kdb/papers/2502.19645.pdf"
+    },
+    {
+      "number": 25,
+      "name": "RL4VLA",
+      "arxiv_id": "2505.19789",
+      "version": "v4",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2505.19789v4",
+      "destination": "kdb/papers/2505.19789.pdf"
+    },
+    {
+      "number": 26,
+      "name": "SimpleVLA-RL",
+      "arxiv_id": "2509.09674",
+      "version": "v1",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2509.09674v1",
+      "destination": "kdb/papers/2509.09674.pdf"
+    },
+    {
+      "number": 27,
+      "name": "SmolVLA",
+      "arxiv_id": "2506.01844",
+      "version": "v1",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2506.01844v1",
+      "destination": "kdb/papers/2506.01844.pdf"
+    },
+    {
+      "number": 28,
+      "name": "SpatialVLA",
+      "arxiv_id": "2501.15830",
+      "version": "v5",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2501.15830v5",
+      "destination": "kdb/papers/2501.15830.pdf"
+    },
+    {
+      "number": 29,
+      "name": "UniVLA",
+      "arxiv_id": "2505.06111",
+      "version": "v3",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2505.06111v3",
+      "destination": "kdb/papers/2505.06111.pdf"
+    },
+    {
+      "number": 30,
+      "name": "pi0.5",
+      "arxiv_id": "2504.16054",
+      "version": "v1",
+      "needed_for_seed": false,
+      "ingest_last": false,
+      "pdf_url": "https://arxiv.org/pdf/2504.16054v1",
+      "destination": "kdb/papers/2504.16054.pdf"
+    },
+    {
+      "number": 31,
+      "name": "LIBERO-Plus",
+      "arxiv_id": "2510.13626",
+      "version": "v3",
+      "needed_for_seed": true,
+      "ingest_last": true,
+      "pdf_url": "https://arxiv.org/pdf/2510.13626v3",
+      "destination": "kdb/papers/2510.13626.pdf"
+    }
+  ]
+}
